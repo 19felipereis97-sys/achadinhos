@@ -1,0 +1,50 @@
+<!doctype html><html lang="pt-br"><head><meta charset="utf-8">
+<meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vídeos extras · YouTube Create</title>
+<style>
+:root{--l:#ee4d2d;--f:#f6f4f1;--t:#1d1d1d;--c:#6b6b6b}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--f);color:var(--t)}
+header{background:var(--l);color:#fff;padding:16px} header h1{margin:0;font-size:20px} header a{color:#fff;font-size:14px}
+main{max-width:560px;margin:0 auto;padding:12px 16px 40px}
+.passos{font-size:14px;line-height:1.5} .passos summary{font-weight:600;padding:8px 0;cursor:pointer} .passos ol{padding-left:20px;margin:4px 0}
+article{background:#fff;border-radius:14px;padding:14px;margin:14px 0;box-shadow:0 1px 3px #0001}
+article.pronto>:not(h3):not(.feito){display:none} article.pronto{opacity:.6}
+h3{margin:0;font-size:16px;line-height:1.3} h4{margin:16px 0 8px;font-size:14px}
+.info{font-size:13px;color:var(--c);margin:6px 0} .falta{font-size:13px;font-weight:600;color:#a15c00}
+.refs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px} figure{margin:0;display:flex;flex-direction:column;gap:6px}
+figure img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:10px;background:#eee} figcaption{font-size:12px;color:var(--c);flex:1}
+.bt{display:block;width:100%;text-align:center;background:#fff;color:var(--l);border:1.5px solid var(--l);border-radius:10px;
+padding:11px 8px;margin:0 0 8px;font-family:inherit;font-size:14px;font-weight:600;line-height:1.2;text-decoration:none;cursor:pointer}
+.bt.cheio{background:var(--l);color:#fff} .bt.azul{background:#1a73e8;border-color:#1a73e8;color:#fff;margin:0}
+.bt.copiado{background:#1a8a3a;border-color:#1a8a3a;color:#fff}
+details summary{font-size:14px;padding:6px 0;cursor:pointer} .prompt{font-size:13px;line-height:1.5;background:var(--f);border-radius:8px;padding:10px;margin:4px 0;overflow-wrap:anywhere}
+ul{margin:4px 0;padding-left:20px;font-size:14px;line-height:1.5}
+.feito{font-size:14px;display:flex;align-items:center;gap:8px;margin-top:10px} .feito input{width:20px;height:20px}
+.vazio{text-align:center;color:var(--c);padding:30px 0;line-height:1.5}
+</style></head><body>
+<header><h1>Vídeos extras · YouTube Create</h1><a href="../postar/">Ir para a página de postar</a></header>
+<main><details class="passos"><summary>Como usar</summary><ol>
+<li>Baixe as imagens de referência.</li>
+<li>No YouTube Create, toque em <b>Gerar vídeo</b> e adicione as imagens (até 3).</li>
+<li>Cole o prompt da cena 1, escolha <b>9:16</b> e a luz indicada, e gere. Toque em <b>Usar vídeo</b>.</li>
+<li>Faça o mesmo com a cena 2 e deixe as duas em sequência: cerca de 20 s.</li>
+<li>Se algum texto sair com erro de escrita, apague o texto do prompt, gere de novo e escreva pelo editor.</li>
+<li>Se a música mudar na emenda, silencie os clipes e use uma faixa só.</li>
+<li>Confira se o produto ficou igual ao anúncio antes de postar.</li></ol></details>
+<p class="vazio">Nenhum produto ainda. Mande o link da Shopee para o Claude e ele aparece aqui com as imagens e os prompts.</p></main>
+<script>
+document.querySelectorAll('[data-copiar]').forEach(b=>{const antes=b.textContent;b.addEventListener('click',async()=>{
+  const t=b.dataset.copiar;
+  try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;
+    document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}
+  b.textContent='Copiado ✓';b.classList.add('copiado');
+  setTimeout(()=>{b.textContent=antes;b.classList.remove('copiado')},1500);
+})});
+document.querySelectorAll('article').forEach(a=>{
+  const k='extra-'+a.dataset.chave,c=a.querySelector('.feito input');
+  try{c.checked=localStorage.getItem(k)==='1'}catch(e){}
+  a.classList.toggle('pronto',c.checked);
+  c.addEventListener('change',()=>{a.classList.toggle('pronto',c.checked);try{localStorage.setItem(k,c.checked?'1':'0')}catch(e){}});
+});
+</script></body></html>
